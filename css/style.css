@@ -995,9 +995,136 @@ iframe {
   height: fit-content;
   display: flex;
   align-items: center;
-
-  max-width: 1420px;
   flex-direction: column;
+  background: linear-gradient(180deg, rgba(42, 123, 155, 0) 57%, rgba(17, 31, 4, 1) 56%);
+}
+.creditSection {
+  position: relative;
+  /* Con escalado fraccionario (125%, 150%) el borde inferior del svg queda suavizado y dejaba una
+     línea clara. Esta franja oscura lo tapa: se superpone 2px, donde el svg son solo montañas oscuras. */
+  background: #111f04;
+  width: 100%;
+  margin: -2px 0px 0px;
+  padding: 56px 24px 28px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.creditInner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.creditGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 48px;
+}
+.creditLogo {
+  height: 46px;
+  width: auto;
+  margin-bottom: 16px;
+}
+.creditBrand p {
+  max-width: 34ch;
+  margin: 0 0 10px;
+}
+.creditBrand .creditDates {
+  color: #e5b24c;
+  font-weight: 500;
+}
+.creditBrand .creditDates i {
+  margin-right: 6px;
+}
+.creditCol h2 {
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e5b24c;
+  margin: 0 0 14px;
+}
+.creditCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.creditSection a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.creditCol a:hover,
+.creditCol a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.creditCol a i {
+  width: 1.3em;
+  margin-right: 4px;
+  color: #e5b24c;
+  text-align: center;
+}
+.creditBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8rem;
+}
+.creditBottom p {
+  margin: 0;
+}
+/* El logo de Orbit va apagado a propósito: firma discreta, no protagonista. */
+.creditOrbit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.creditOrbit:hover,
+.creditOrbit:focus-visible {
+  opacity: 1;
+}
+.creditOrbit img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+.creditSection a:focus-visible {
+  outline: 2px solid #e5b24c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (max-width: 768px) {
+  .creditSection {
+    padding: 44px 20px 24px;
+  }
+  .creditGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+  }
+  .creditBrand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .creditGrid {
+    grid-template-columns: 1fr;
+  }
+  .creditBottom {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 .footerTextContainer {
@@ -1012,6 +1139,8 @@ iframe {
 .sunrise {
   background-image: linear-gradient(rgba(241, 241, 241, 1), rgba(255, 205, 161, 1));
   width: 100%;
+  /* Un svg en línea deja un hueco de baseline debajo, y ahí se asomaba el fondo del footer. */
+  display: block;
 }
 
 /* ===========================
