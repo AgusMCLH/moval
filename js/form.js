@@ -230,9 +230,8 @@ submitFormBtn.addEventListener("click", (e) => {
 // El modal viene visible en el HTML (sin JS también se ve); si las inscripciones están abiertas se quita.
 const avisoModal = document.getElementById("avisoInscripcion");
 
-if (isRegistrationOpen()) {
-  avisoModal.remove();
-} else {
+// Deja el formulario inerte detrás del modal de aviso.
+const closeForm = () => {
   // Todo lo demás queda inerte: sin clics, foco ni lectores de pantalla por debajo del modal.
   [...document.body.children]
     .filter((el) => el !== avisoModal && el.tagName !== "SCRIPT")
@@ -244,4 +243,25 @@ if (isRegistrationOpen()) {
     .forEach((el) => (el.disabled = true));
   submitFormBtn.disabled = true;
   submitFormBtn.textContent = "No disponible";
+};
+
+if (isRegistrationOpen()) {
+  avisoModal.remove();
+  // Por fecha ya abrió, pero el backend puede haberlas cerrado a mano (cupo completo, por ejemplo):
+  // se consulta para avisar antes de que la familia llene toda la ficha. Si no responde, no se bloquea nada.
+  if (!IS_LOCAL) {
+    fetch(`${API_URL}/api/registration`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((state) => {
+        if (!state || state.reason !== "closed") return;
+        avisoModal.querySelector("#avisoTitulo").textContent = "Las inscripciones están cerradas";
+        avisoModal.querySelector("#avisoTexto").textContent =
+          "Por el momento no estamos recibiendo más inscripciones. Escribinos a inscripcion@moval.uy por cualquier consulta.";
+        document.body.prepend(avisoModal);
+        closeForm();
+      })
+      .catch(() => {});
+  }
+} else {
+  closeForm();
 }

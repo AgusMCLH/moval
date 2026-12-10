@@ -350,11 +350,6 @@
     <script>
       // Generar confeti
 
-      const reqQuerys = new URLSearchParams(window.location.search);
-      console.log(reqQuerys.get("name"));
-      const name = reqQuerys.get("name") || "Aventurero";
-      document.getElementById("name").textContent = name;
-
       function createConfetti() {
         const colors = ["#667eea", "#764ba2", "#f093fb", "#4facfe"];
         for (let i = 0; i < 50; i++) {
