@@ -4,6 +4,6 @@ const API_URL = IS_LOCAL ? 'http://localhost:3000' : 'https://back.moval.uy';
 
 // Las inscripciones abren solas en esta fecha: 09/12/2026 00:00 (UTC-3).
 // Cambiarla cada año, junto con REGISTRATION_OPENS_AT en el backend.
-const REGISTRATION_OPENS_AT = new Date('2026-12-09T00:00:00-03:00');
+const REGISTRATION_OPENS_AT = new Date('2027-12-09T00:00:00-03:00');
 // En local siempre está abierto, para poder desarrollar y probar sin esperar la fecha.
 const isRegistrationOpen = () => IS_LOCAL || Date.now() >= REGISTRATION_OPENS_AT.getTime();
